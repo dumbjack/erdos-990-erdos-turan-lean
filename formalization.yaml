@@ -1,0 +1,23 @@
+schema_version: "0.4"
+title: "Erdős–Turán Theorem on Angular Distribution of Polynomial Roots (Erdős #990)"
+description: >
+  Lean 4 formalization by Gemini Neon of the classical Erdős–Turán theorem (1950)
+  on the angular equidistribution of roots of complex polynomials
+  (Erdos990.erdos_990.variants.erdos_turan from google-deepmind/formal-conjectures).
+authors:
+  - name: "Hong Haomiao (洪浩淼)"
+    github: "dumbjack"
+    email: "281856524+dumbjack@users.noreply.github.com"
+  - name: "Gemini Neon"
+    role: "AI formalization"
+source:
+  repository: "https://github.com/google-deepmind/formal-conjectures"
+  file: "FormalConjectures/ErdosProblems/990.lean"
+  theorem: "Erdos990.erdos_990.variants.erdos_turan"
+references:
+  - "P. Erdős and P. Turán, On the distribution of roots of polynomials, Ann. of Math. (2) 51 (1950), 105–119."
+  - "P. Erdős and P. Turán, On a problem in the theory of uniform distribution I–II, Indag. Math. 10 (1948), 370–378, 406–413."
+  - "K. Soundararajan, Equidistribution of zeros of polynomials, Amer. Math. Monthly 126 (2019), 226–236."
+lean_version: "leanprover/lean4:v4.36.0"
+mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+license: "Apache-2.0"
