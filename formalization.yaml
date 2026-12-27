@@ -1,23 +1,90 @@
-schema_version: "0.4"
-title: "Erdős–Turán Theorem on Angular Distribution of Polynomial Roots (Erdős #990)"
-description: >
-  Lean 4 formalization by Gemini Neon of the classical Erdős–Turán theorem (1950)
-  on the angular equidistribution of roots of complex polynomials
-  (Erdos990.erdos_990.variants.erdos_turan from google-deepmind/formal-conjectures).
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/ErdosProblems/990.lean"
-  theorem: "Erdos990.erdos_990.variants.erdos_turan"
-references:
-  - "P. Erdős and P. Turán, On the distribution of roots of polynomials, Ann. of Math. (2) 51 (1950), 105–119."
-  - "P. Erdős and P. Turán, On a problem in the theory of uniform distribution I–II, Indag. Math. 10 (1948), 370–378, 406–413."
-  - "K. Soundararajan, Equidistribution of zeros of polynomials, Amer. Math. Monthly 126 (2019), 226–236."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: 'Erdős–Turán Theorem on Angular Distribution of Polynomial Roots (Erdős #990)'
+  description: Lean 4 formalization by Gemini Neon of the classical Erdős–Turán theorem
+    (1950) on the angular equidistribution of roots of complex polynomials (Erdos990.erdos_990.variants.erdos_turan
+    from google-deepmind/formal-conjectures).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CV
+  - math.NT
+  msc2020:
+  - 30C15
+  - 11K06
+sources:
+- title: On the distribution of roots of polynomials
+  authors:
+  - Paul Erdős
+  - Pál Turán
+  location: Ann. of Math. (2) 51 (1950), 105–119
+  type: paper
+  relationship: formalizes
+  note: P. Erdős and P. Turán, On the distribution of roots of polynomials, Ann. of
+    Math. (2) 51 (1950), 105–119.
+- title: On a problem in the theory of uniform distribution I–II
+  authors:
+  - Paul Erdős
+  - Pál Turán
+  location: Indag. Math. 10 (1948), 370–378, 406–413
+  type: paper
+  relationship: background
+  note: P. Erdős and P. Turán, On a problem in the theory of uniform distribution
+    I–II, Indag. Math. 10 (1948), 370–378, 406–413.
+- title: Equidistribution of zeros of polynomials
+  authors:
+  - Kannan Soundararajan
+  location: Amer. Math. Monthly 126 (2019), 226–236
+  type: paper
+  relationship: background
+  note: K. Soundararajan, Equidistribution of zeros of polynomials, Amer. Math. Monthly
+    126 (2019), 226–236.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/990.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/990.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Erdos990.erdos_990.variants.erdos_turan.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/990.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Erdos990.erdos_990.variants.erdos_turan for the
+    standalone challenge.
+status:
+  scope: Lean 4 formalization by Gemini Neon of the classical Erdős–Turán theorem
+    (1950) on the angular equidistribution of roots of complex polynomials (Erdos990.erdos_990.variants.erdos_turan
+    from google-deepmind/formal-conjectures).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos990
+  statements:
+  - name: erdos_990.variants.erdos_turan
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/990.lean.
